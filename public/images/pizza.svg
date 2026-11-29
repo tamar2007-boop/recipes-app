@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#fdf1e3"/>
+  <circle cx="200" cy="150" r="115" fill="#d99a4e"/>
+  <circle cx="200" cy="150" r="98" fill="#c8402e"/>
+  <circle cx="200" cy="150" r="92" fill="#f4c542"/>
+  <path d="M140 110 q15 -12 30 0 q-15 10 -30 0z M230 95 q14 -10 28 2 q-14 9 -28 -2z M250 175 q14 -10 28 2 q-14 9 -28 -2z M130 180 q15 -10 30 2 q-15 9 -30 -2z" fill="#f9dc7a"/>
+  <g fill="#b3261e">
+    <circle cx="165" cy="130" r="14"/><circle cx="235" cy="125" r="14"/>
+    <circle cx="200" cy="185" r="14"/><circle cx="150" cy="190" r="12"/>
+    <circle cx="255" cy="185" r="12"/><circle cx="205" cy="100" r="11"/>
+  </g>
+  <g fill="#3c7a3c">
+    <ellipse cx="185" cy="155" rx="9" ry="5" transform="rotate(-30 185 155)"/>
+    <ellipse cx="230" cy="160" rx="9" ry="5" transform="rotate(25 230 160)"/>
+    <ellipse cx="175" cy="215" rx="8" ry="4" transform="rotate(10 175 215)"/>
+    <ellipse cx="265" cy="140" rx="8" ry="4" transform="rotate(-20 265 140)"/>
+  </g>
+  <g stroke="#a8752f" stroke-width="2" opacity="0.6">
+    <line x1="200" y1="58" x2="200" y2="242"/><line x1="108" y1="150" x2="292" y2="150"/>
+    <line x1="135" y1="85" x2="265" y2="215"/><line x1="265" y1="85" x2="135" y2="215"/>
+  </g>
+</svg>
