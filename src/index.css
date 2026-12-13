@@ -1,156 +1,620 @@
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap');
+
+/* ===== צבעים ומשתנים כלליים ===== */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --bg: #f8f4ee;
+  --surface: #ffffff;
+  --text: #2f2a25;
+  --muted: #8a8076;
+  --primary: #b5654a;
+  --primary-dark: #964f38;
+  --primary-soft: #f6e7df;
+  --sage: #6f7f62;
+  --sage-soft: #e9eee3;
+  --border: #ece4d9;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(84, 62, 40, 0.08);
+  --shadow-hover: 0 18px 40px rgba(84, 62, 40, 0.14);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
 body {
-  direction: rtl;
-  font-family: Arial, sans-serif;
   margin: 0;
-  padding: 20px;
-  background-color: #fafafa;
+  font-family: 'Assistant', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
-nav {
-  display: flex;
-  gap: 20px;
-  padding: 15px;
-  background-color: #e8f0e5;
-  border-radius: 10px;
-  margin-bottom: 20px;
+h1,
+h2,
+h3 {
+  font-family: 'Frank Ruhl Libre', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 12px;
 }
 
-nav a {
+a {
+  color: var(--primary);
   text-decoration: none;
-  color: #2e5e2e;
-  font-weight: bold;
+  transition: color 0.2s;
 }
 
-.recipes-list {
+a:hover {
+  color: var(--primary-dark);
+}
+
+/* ===== כותרת עליונה ותפריט ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.menu {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 32px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo {
+  font-family: 'Frank Ruhl Libre', Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.menu-links {
+  display: flex;
+  gap: 8px;
+}
+
+.menu-links a {
+  color: var(--muted);
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-links a:hover {
+  color: var(--text);
+  background-color: var(--primary-soft);
+}
+
+.menu-links a.active {
+  color: var(--primary);
+  background-color: var(--primary-soft);
+}
+
+.greeting {
+  margin-right: auto;
+  color: var(--sage);
+  font-weight: 600;
+  background-color: var(--sage-soft);
+  padding: 8px 16px;
+  border-radius: 999px;
+}
+
+/* ===== אזור התוכן ===== */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+/* ===== באנר פתיחה ===== */
+.hero {
+  text-align: center;
+  padding: 64px 24px;
+  margin-bottom: 48px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--primary-soft) 0%, #fbf3ea 50%, var(--sage-soft) 100%);
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 20px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 24px;
+}
+
+/* ===== רשת המתכונים ===== */
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 28px;
 }
 
 .recipe-card {
-  width: 220px;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background-color: var(--surface);
+  border-radius: var(--radius);
   overflow: hidden;
-  text-decoration: none;
-  color: black;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.recipe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-image {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.recipe-card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+.card-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.card-body h3 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-meta span {
+  font-size: 14px;
+  color: var(--muted);
+  background-color: var(--bg);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.details-link {
+  font-weight: 700;
+  margin-top: auto;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== כפתורים ===== */
+button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-fav {
+  background-color: var(--primary);
+  color: white;
+}
+
+.btn-fav:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-delete {
+  background-color: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.btn-delete:hover {
+  color: #b3261e;
+  border-color: #e8c4c0;
+  background-color: #fdf1f0;
+}
+
+.fav-done {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 4px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ===== דף פרטי מתכון ===== */
+.recipe-details {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+.details-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  background-color: var(--surface);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 32px;
+}
+
+.details-header img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  display: block;
+}
+
+.category-tag {
+  display: inline-block;
+  background-color: var(--sage-soft);
+  color: var(--sage);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.details-intro h1 {
+  font-size: 44px;
+  margin-bottom: 8px;
+}
+
+.description {
+  font-size: 19px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.author {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.author strong {
+  color: var(--text);
+}
+
+.details-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  background-color: var(--bg);
+  border-radius: 14px;
+  padding: 14px;
   text-align: center;
 }
 
-.recipe-card img {
+.stat-label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stat-value {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.details-content {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 32px;
+}
+
+.details-section {
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+}
+
+.details-section h3 {
+  font-size: 26px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--primary-soft);
+  margin-bottom: 16px;
+}
+
+.ingredients-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ingredients-list li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.ingredients-list li:last-child {
+  border-bottom: none;
+}
+
+.amount {
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 36px;
+}
+
+.instructions {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.not-found {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+/* ===== מסכים קטנים (טלפון) ===== */
+@media (max-width: 800px) {
+  .menu {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 14px 20px;
+  }
+
+  .page {
+    padding: 24px 20px 60px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .details-header,
+  .details-content {
+    grid-template-columns: 1fr;
+  }
+
+  .details-intro h1 {
+    font-size: 34px;
+  }
+}
+
+/* ===== טפסים (כניסה, הרשמה, הוספת מתכון) ===== */
+.form-page {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.form-card {
   width: 100%;
-  height: 160px;
-  object-fit: cover;
+  max-width: 440px;
+  background-color: var(--surface);
+  border-radius: 28px;
+  padding: 40px 36px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-card h2 {
+  font-size: 34px;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.form-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+  font-family: inherit;
+  font-size: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  padding: 13px 18px;
+  font-size: 16px;
+  margin-top: 6px;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.form-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: #fdf1f0;
+  color: #b3261e;
+  font-size: 15px;
+  text-align: center;
+}
+
+.form-footer {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.form-footer a {
+  font-weight: 700;
+}
+
+/* ===== כפתור התנתקות בתפריט ===== */
+.logout-btn {
+  background-color: transparent;
+  color: var(--muted);
+  font-size: 17px;
+  padding: 8px 16px;
+}
+
+.logout-btn:hover {
+  color: var(--text);
+  background-color: var(--primary-soft);
+}
+
+/* ===== טופס רחב (הוספת מתכון) ===== */
+.form-card.wide {
+  max-width: 760px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-card textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.form-hint {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ===== רכיבים בטופס ===== */
+.ingredients-box {
+  background-color: var(--bg);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ingredients-box h3 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.ingredient-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+}
+
+.ingredient-row input {
+  background-color: var(--surface);
+}
+
+.btn-secondary {
+  align-self: flex-start;
+  background-color: transparent;
+  color: var(--primary);
+  border: 1.5px dashed var(--primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-soft);
+}
+
+@media (max-width: 800px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== הודעה כשאין מה להציג ===== */
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  font-size: 18px;
+  background-color: var(--surface);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 48px 24px;
 }
